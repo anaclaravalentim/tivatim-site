@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { heroSlides, unsplash } from "@/lib/images";
 import { cn } from "@/lib/utils";
+import { buttonClassName } from "@/components/ui/Button";
 
 const AUTOPLAY_MS = 5500;
 
@@ -66,6 +67,13 @@ export function Hero() {
               <p className="mt-4 max-w-lg text-base text-blue-100 sm:text-lg">
                 {slide.subtitle}
               </p>
+              <a
+                href="#atendimento"
+                tabIndex={index === activeIndex ? 0 : -1}
+                className={buttonClassName({ variant: "white", size: "lg", className: "mt-7" })}
+              >
+                Fale conosco
+              </a>
             </div>
           </div>
         </div>

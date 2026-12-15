@@ -5,7 +5,7 @@ const badgeConfig: Record<
   NonNullable<Product["badge"]>,
   { label: string; className: string }
 > = {
-  oferta: { label: "Oferta", className: "bg-red-500 text-white" },
+  destaque: { label: "Destaque", className: "bg-amber-500 text-white" },
   "pronta-entrega": {
     label: "Pronta entrega",
     className: "bg-emerald-500 text-white",

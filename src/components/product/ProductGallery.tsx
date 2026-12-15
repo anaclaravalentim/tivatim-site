@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { isOptimizableImage } from "@/lib/images";
 
 export function ProductGallery({ images, alt }: { images: string[]; alt: string }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -14,6 +15,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
           src={images[activeIndex]}
           alt={alt}
           fill
+          unoptimized={!isOptimizableImage(images[activeIndex])}
           priority
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover"
@@ -40,6 +42,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
                 src={src}
                 alt=""
                 fill
+                unoptimized={!isOptimizableImage(src)}
                 sizes="80px"
                 className="object-cover"
               />

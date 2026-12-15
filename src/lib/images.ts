@@ -1,4 +1,4 @@
-import type { CategorySlug } from "@/types";
+import type { CategorySlug } from "../types";
 
 export function unsplash(id: string, width = 800, quality = 80) {
   return `https://images.unsplash.com/photo-${id}?w=${width}&q=${quality}&auto=format&fit=crop`;
@@ -15,24 +15,29 @@ export const heroSlides = [
     id: "ofertas-informatica",
     photoId: "1587318684001-b29074817e81",
     badge: "Ofertas em Informática",
-    title: "Notebooks e periféricos com até 30% OFF",
+    title: "Notebooks e periféricos para o seu setup",
     subtitle:
-      "Equipe seu setup com o melhor da tecnologia: notebooks, monitores e acessórios com preços imperdíveis.",
+      "Equipe seu setup com o melhor da tecnologia: notebooks, monitores e acessórios. Fale com a nossa equipe.",
   },
   {
     id: "lancamentos-telefonia",
     photoId: "1602823284936-463177448097",
     badge: "Telefonia & Comunicação",
-    title: "Conecte sua empresa com tecnologia 5G",
+    title: "Conecte sua empresa com a tecnologia certa",
     subtitle:
-      "Smartphones, centrais telefônicas e rádios de comunicação profissional para todo tipo de negócio.",
+      "Smartphones e soluções de comunicação para todo tipo de negócio.",
   },
   {
     id: "audio-video-premium",
     photoId: "1620783770629-122b7f187703",
     badge: "Áudio & Vídeo",
-    title: "Som e imagem em altíssima definição",
+    title: "Som e imagem para o seu ambiente de trabalho",
     subtitle:
-      "Smart TVs, soundbars e fones premium para uma experiência sonora e visual incomparável.",
+      "Caixas de som, projetores e soluções de áudio e vídeo para a sua empresa.",
   },
 ];
+
+/** Só hospedagens liberadas no next.config passam pelo otimizador; as demais são exibidas como estão. */
+export function isOptimizableImage(src: string) {
+  return src.startsWith("/") || src.startsWith("https://images.unsplash.com/");
+}

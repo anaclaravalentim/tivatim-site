@@ -16,6 +16,7 @@
   --color-surface: var(--surface);
   --color-foreground: var(--foreground);
 
+  --font-logo: var(--font-quicksand);
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-dark: var(--brand-primary-dark);
   --color-brand-accent: var(--brand-accent);

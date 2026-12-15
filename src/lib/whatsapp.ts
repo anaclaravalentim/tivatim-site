@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "554796259436";
+export const WHATSAPP_NUMBER = "5547992734571";
 export const CONTACT_EMAIL = "tivatim@outlook.com";
 
 export function whatsappLink(message: string) {
@@ -10,3 +10,7 @@ export const WHATSAPP_DEFAULT_MESSAGE =
 
 export const WHATSAPP_CNPJ_MESSAGE =
   "Olá! Sou lojista/empresa e gostaria de solicitar uma cotação para CNPJ na Tivatim.";
+
+export const INSTAGRAM_HANDLE = "tivatim_ti";
+export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
+export const CITY = "Joinville - SC";

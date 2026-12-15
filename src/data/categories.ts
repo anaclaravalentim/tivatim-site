@@ -1,4 +1,4 @@
-import type { Category } from "@/types";
+import type { Category } from "../types";
 
 export const categories: Category[] = [
   { slug: "informatica", label: "Informática & Suprimentos", icon: "laptop" },

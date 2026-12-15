@@ -1,15 +1,15 @@
-import { Truck, ShieldCheck, Headset, LockKeyhole } from "lucide-react";
+import { SlidersHorizontal, ShieldCheck, Headset, Building2 } from "lucide-react";
 
 const benefits = [
   {
-    icon: Truck,
-    title: "Frete Rápido",
-    description: "Entrega para todo o Brasil com rastreio em tempo real.",
+    icon: SlidersHorizontal,
+    title: "Solução personalizada",
+    description: "Equipamentos e condições alinhados aos objetivos e ao fluxo da sua empresa.",
   },
   {
     icon: ShieldCheck,
-    title: "Garantia Estendida",
-    description: "Produtos com garantia oficial e suporte pós-venda.",
+    title: "Garantia",
+    description: "Produtos com garantia e suporte pós-venda.",
   },
   {
     icon: Headset,
@@ -17,9 +17,9 @@ const benefits = [
     description: "Equipe especializada para tirar todas as suas dúvidas.",
   },
   {
-    icon: LockKeyhole,
-    title: "Pagamento Seguro",
-    description: "Ambiente 100% protegido em todas as transações.",
+    icon: Building2,
+    title: "Atendimento a empresas",
+    description: "Condições comerciais para empresas e lojistas.",
   },
 ];
 

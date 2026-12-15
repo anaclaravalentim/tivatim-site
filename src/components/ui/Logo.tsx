@@ -5,37 +5,52 @@ interface LogoProps {
   className?: string;
 }
 
-const PETAL_PATH =
-  "M50 50 C 32 46, 27 26, 44 8 C 48 4, 52 4, 56 8 C 68 20, 66 38, 50 50 Z";
+/** Folha em contorno; 8 folhas girando 45° formam a flor da marca. */
+const LEAF_PATH = "M50 50 C 34 40, 34 18, 50 3 C 66 18, 66 40, 50 50 Z";
+
+export function LogoMark({
+  color = "#ffffff",
+  size = 40,
+  className,
+}: {
+  color?: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      stroke={color}
+      strokeWidth="3"
+      strokeLinejoin="round"
+      xmlns="http://www.w3.org/2000/svg"
+      className={cn("shrink-0", className)}
+      aria-hidden="true"
+    >
+      {Array.from({ length: 8 }).map((_, i) => (
+        <path
+          key={i}
+          d={LEAF_PATH}
+          transform={`rotate(${i * 45} 50 50) translate(9 0) rotate(-22 50 50)`}
+        />
+      ))}
+    </svg>
+  );
+}
 
 export function Logo({ variant = "light", className }: LogoProps) {
-  const iconColor = variant === "light" ? "#ffffff" : "var(--brand-primary)";
+  const color = variant === "light" ? "#ffffff" : "var(--brand-primary)";
   const textColor = variant === "light" ? "text-white" : "text-brand-primary";
 
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
-      <svg
-        width="34"
-        height="34"
-        viewBox="0 0 100 100"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
-        aria-hidden="true"
+      <LogoMark color={color} size={42} />
+      <span
+        className={cn("font-logo text-[1.9rem] font-bold leading-none tracking-tight lowercase", textColor)}
       >
-        <g>
-          {Array.from({ length: 6 }).map((_, i) => (
-            <path
-              key={i}
-              d={PETAL_PATH}
-              fill={iconColor}
-              transform={`rotate(${i * 60} 50 50)`}
-            />
-          ))}
-          <circle cx="50" cy="50" r="5.5" fill={iconColor} />
-        </g>
-      </svg>
-      <span className={cn("text-2xl font-extrabold tracking-tight lowercase", textColor)}>
         tivatim
       </span>
     </div>

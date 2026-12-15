@@ -3,29 +3,28 @@
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { categories } from "@/data/categories";
-import { products } from "@/data/products";
 import { ProductCard } from "@/components/home/ProductCard";
-import type { CategorySlug } from "@/types";
+import type { CategorySlug, Product } from "@/types";
 
 type FilterValue = CategorySlug | "todas";
 
-export function ProductsSection() {
+export function ProductsSection({ products }: { products: Product[] }) {
   const [filter, setFilter] = useState<FilterValue>("todas");
 
   const filteredProducts = useMemo(() => {
     if (filter === "todas") return products;
     return products.filter((product) => product.category === filter);
-  }, [filter]);
+  }, [filter, products]);
 
   return (
     <section id="produtos" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-extrabold text-foreground sm:text-3xl">
-            Ofertas em destaque
+            Os mais vendidos
           </h2>
           <p className="mt-1 text-sm text-slate-500">
-            Os melhores preços em tecnologia, selecionados para você.
+            Conheça nossa linha e fale com a gente para pedir informações.
           </p>
         </div>
 
