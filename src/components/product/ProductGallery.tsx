@@ -10,7 +10,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100">
+      <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-slate-100 bg-white">
         <Image
           src={images[activeIndex]}
           alt={alt}
@@ -18,7 +18,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
           unoptimized={!isOptimizableImage(images[activeIndex])}
           priority
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
+          className="object-contain p-4"
         />
       </div>
 
@@ -32,7 +32,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
               aria-label={`Ver imagem ${index + 1}`}
               aria-current={index === activeIndex}
               className={cn(
-                "relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-100 ring-2 transition-all sm:h-20 sm:w-20",
+                "relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white ring-2 transition-all sm:h-20 sm:w-20",
                 index === activeIndex
                   ? "ring-brand-accent"
                   : "ring-transparent hover:ring-slate-200"
@@ -44,7 +44,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
                 fill
                 unoptimized={!isOptimizableImage(src)}
                 sizes="80px"
-                className="object-cover"
+                className="object-contain p-1"
               />
             </button>
           ))}

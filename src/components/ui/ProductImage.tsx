@@ -14,14 +14,14 @@ export function ProductImage({
   sizes?: string;
 }) {
   return (
-    <div className={cn("relative overflow-hidden bg-slate-100", className)}>
+    <div className={cn("relative overflow-hidden bg-white", className)}>
       <Image
         src={src}
         alt={alt}
         fill
         unoptimized={!isOptimizableImage(src)}
         sizes={sizes}
-        className="object-cover transition-transform duration-300 group-hover:scale-105"
+        className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
       />
     </div>
   );
