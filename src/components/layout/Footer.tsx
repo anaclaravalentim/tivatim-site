@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AtSign, Mail, MapPin } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { categories } from "@/data/categories";
-import { CITY, CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/whatsapp";
+import { CNPJ, CITY, CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/whatsapp";
 
 
 export function Footer() {
@@ -66,8 +66,10 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-slate-500 sm:px-6 lg:px-8">
-        © {new Date().getFullYear()} Tivatim Comércio de Equipamentos Ltda. Todos os
-        direitos reservados.
+        © {new Date().getFullYear()} TIVATIM TECNOLOGIA LTDA · CNPJ {CNPJ}
+        <br className="sm:hidden" />
+        <span className="hidden sm:inline"> · </span>
+        Todos os direitos reservados.
       </div>
     </footer>
   );

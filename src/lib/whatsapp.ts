@@ -14,3 +14,4 @@ export const WHATSAPP_CNPJ_MESSAGE =
 export const INSTAGRAM_HANDLE = "tivatim_ti";
 export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
 export const CITY = "Joinville - SC";
+export const CNPJ = "68.352.621/0001-78";
