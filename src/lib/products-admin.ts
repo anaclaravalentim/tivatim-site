@@ -128,3 +128,19 @@ export async function nextPosition() {
   const { rows } = await pool().query("SELECT COALESCE(MAX(position), -1) + 1 AS n FROM products");
   return Number(rows[0].n);
 }
+
+/** Move um produto uma casa para cima ou para baixo e renumera as posições (0, 1, 2…). */
+export async function moveProduct(id: string, direction: "up" | "down") {
+  await ensureSchema();
+  const { rows } = await pool().query("SELECT id FROM products ORDER BY position, created_at, id");
+  const ids: string[] = rows.map((r: { id: string }) => r.id);
+  const i = ids.indexOf(id);
+  const j = direction === "up" ? i - 1 : i + 1;
+  if (i === -1 || j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  await pool().query(
+    `UPDATE products p SET position = o.n - 1, updated_at = now()
+       FROM unnest($1::text[]) WITH ORDINALITY AS o(id, n) WHERE p.id = o.id`,
+    [ids]
+  );
+}

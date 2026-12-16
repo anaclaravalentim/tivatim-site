@@ -12,6 +12,7 @@ import {
 import {
   createProduct,
   deleteProduct,
+  moveProduct,
   updateProduct,
   type ProductInput,
 } from "@/lib/products-admin";
@@ -112,6 +113,13 @@ export async function saveProduct(
 export async function removeProduct(id: string) {
   if (!(await isAdmin())) redirect("/admin");
   await deleteProduct(id);
+  refresh();
+  redirect("/admin/produtos");
+}
+
+export async function reorderProduct(id: string, direction: "up" | "down") {
+  if (!(await isAdmin())) redirect("/admin");
+  await moveProduct(id, direction);
   refresh();
   redirect("/admin/produtos");
 }

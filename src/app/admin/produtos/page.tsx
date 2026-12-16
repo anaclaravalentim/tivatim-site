@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { redirect } from "next/navigation";
 import { isAdmin } from "@/lib/admin-auth";
 import { listAllProducts } from "@/lib/products-admin";
 import { getPool } from "@/lib/db";
 import { categoryLabel } from "@/lib/category";
 import { buttonClassName } from "@/components/ui/Button";
-import { logout, removeProduct } from "@/app/admin/actions";
+import { logout, removeProduct, reorderProduct } from "@/app/admin/actions";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -45,7 +46,29 @@ export default async function AdminProdutosPage() {
       <ul className="mt-6 divide-y divide-slate-100 rounded-2xl border border-slate-100 bg-white shadow-sm">
         {products.map((p, i) => (
           <li key={p.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-            <span className="w-8 text-center text-sm font-bold text-slate-400">{p.position}</span>
+            <div className="flex flex-col">
+              <form action={reorderProduct.bind(null, p.id, "up")}>
+                <button
+                  disabled={i === 0}
+                  aria-label="Mover para cima"
+                  title="Mover para cima"
+                  className="flex h-6 w-8 items-center justify-center rounded text-slate-500 hover:bg-slate-100 disabled:opacity-25 disabled:hover:bg-transparent"
+                >
+                  <ChevronUp size={18} />
+                </button>
+              </form>
+              <form action={reorderProduct.bind(null, p.id, "down")}>
+                <button
+                  disabled={i === products.length - 1}
+                  aria-label="Mover para baixo"
+                  title="Mover para baixo"
+                  className="flex h-6 w-8 items-center justify-center rounded text-slate-500 hover:bg-slate-100 disabled:opacity-25 disabled:hover:bg-transparent"
+                >
+                  <ChevronDown size={18} />
+                </button>
+              </form>
+            </div>
+            <span className="w-6 text-center text-sm font-bold text-slate-400">{i + 1}</span>
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{p.title}</p>
               <p className="text-xs text-slate-500">
