@@ -6,8 +6,11 @@ const MAX_AGE = 60 * 60 * 8; // 8 horas
 
 function secret() {
   const s = process.env.SESSION_SECRET;
-  if (!s || s.length < 16) throw new Error("Defina SESSION_SECRET (mínimo 16 caracteres).");
-  return s;
+  if (s && s.length >= 16) return s;
+  // Sem SESSION_SECRET, a chave é derivada da senha do admin.
+  const pw = process.env.ADMIN_PASSWORD;
+  if (!pw) throw new Error("Defina ADMIN_PASSWORD.");
+  return createHmac("sha256", "tivatim-session").update(pw).digest("hex");
 }
 
 const sign = (payload: string) =>
@@ -20,7 +23,7 @@ function safeEqual(a: string, b: string) {
 }
 
 export function adminConfigured() {
-  return Boolean(process.env.ADMIN_PASSWORD && process.env.SESSION_SECRET);
+  return Boolean(process.env.ADMIN_PASSWORD);
 }
 
 export function checkPassword(input: string) {

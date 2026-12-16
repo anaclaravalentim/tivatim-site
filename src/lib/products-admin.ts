@@ -1,4 +1,5 @@
 import { getPool } from "@/lib/db";
+import { products as exampleProducts } from "@/data/products";
 import type { CategorySlug, Product } from "@/types";
 
 export interface ProductInput {
@@ -26,6 +27,8 @@ function pool() {
 }
 
 export async function ensureSchema() {
+  const { rows: found } = await pool().query("SELECT to_regclass('public.products') AS t");
+  const isNew = !found[0].t;
   await pool().query(`
     CREATE TABLE IF NOT EXISTS products (
       id TEXT PRIMARY KEY,
@@ -42,6 +45,18 @@ export async function ensureSchema() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
     )`);
+
+  // Banco novo: carrega os produtos de exemplo uma única vez.
+  if (isNew) {
+    for (const [i, p] of exampleProducts.entries()) {
+      await pool().query(
+        `INSERT INTO products (id, title, category, badge, image, gallery, tags, description, specs, position)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id) DO NOTHING`,
+        [p.id, p.title, p.category, p.badge ?? null, p.image, p.gallery, p.tags,
+         p.description, JSON.stringify(p.specs), i]
+      );
+    }
+  }
 }
 
 export async function listAllProducts(): Promise<AdminProduct[]> {
