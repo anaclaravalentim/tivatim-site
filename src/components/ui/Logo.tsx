@@ -46,10 +46,10 @@ export function Logo({ variant = "light", className }: LogoProps) {
   const textColor = variant === "light" ? "text-white" : "text-brand-primary";
 
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
-      <LogoMark color={color} size={42} />
+    <div className={cn("flex items-center gap-2 sm:gap-2.5", className)}>
+      <LogoMark color={color} size={42} className="h-9 w-9 sm:h-[42px] sm:w-[42px]" />
       <span
-        className={cn("font-logo text-[1.9rem] font-bold leading-none tracking-tight lowercase", textColor)}
+        className={cn("font-logo text-2xl font-bold sm:text-[1.9rem] leading-none tracking-tight lowercase", textColor)}
       >
         tivatim
       </span>
