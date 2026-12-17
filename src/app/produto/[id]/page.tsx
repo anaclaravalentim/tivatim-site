@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
+import { jsonLdString } from "@/lib/jsonld";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { getProduct } from "@/lib/products";
 import { categoryLabel } from "@/lib/category";
@@ -8,6 +11,19 @@ import { buttonClassName } from "@/components/ui/Button";
 import { ProductGallery } from "@/components/product/ProductGallery";
 
 export const revalidate = 60;
+
+export async function generateMetadata({ params }: PageProps<"/produto/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const product = await getProduct(id);
+  if (!product) return { title: "Produto não encontrado", robots: { index: false } };
+  const description = product.description.slice(0, 160);
+  return {
+    title: product.title,
+    description,
+    alternates: { canonical: `/produto/${product.id}` },
+    openGraph: { title: product.title, description, images: [product.image] },
+  };
+}
 
 export default async function ProdutoPage({ params }: PageProps<"/produto/[id]">) {
   const { id } = await params;
@@ -27,8 +43,23 @@ export default async function ProdutoPage({ params }: PageProps<"/produto/[id]">
     );
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    image: [product.image, ...product.gallery],
+    category: categoryLabel[product.category],
+    brand: { "@type": "Brand", name: "Tivatim" },
+    url: `${SITE_URL}/produto/${product.id}`,
+  };
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
       <nav className="mb-6 flex items-center gap-1.5 text-sm text-slate-500">
         <Link href="/" className="flex items-center gap-1.5 transition-colors hover:text-brand-accent">
           <ArrowLeft size={15} />
